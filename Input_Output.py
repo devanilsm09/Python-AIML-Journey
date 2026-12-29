@@ -6,5 +6,3 @@
 # age = int(input("What is your age : "))
 # print("Hello! Your age is: ",age)
 # print(f"Hello! Your age is: {age}")
-
-
