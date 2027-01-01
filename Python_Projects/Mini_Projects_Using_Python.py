@@ -53,7 +53,7 @@ import os
 
 def createfile():
     try:
-        fname=print("Enter your file name : ")
+        fname=input("Enter your file name : ")
         path=Path(fname)
         if not path.exists():
             with open (path ,"w") as fs:
@@ -101,7 +101,7 @@ def updatefile():
             elif choice==3:
                 with open(path,"w") as fs:
                     data=input("Enter the data that you want to overwrite in your file : ")
-                    fs.write("\n"+data)
+                    fs.write(data)
                     print("Overwrite sucessfully.")
         else: 
             print("Error! No such file exist.")
@@ -118,18 +118,24 @@ def deletefile():
             print("Error ! No such file exists.")
     except Exception as err:
         print(f"An error occured as {err} ")
+while True :
+    print("Press 1 for creating a file.")
+    print("Press 2 for reading a file.")
+    print("Press 3 for updating a file.")
+    print("Press 4 for deleting a file.")
+    print("Press 5 for exit.")
 
-print("Press 1 for creating a file.")
-print("Press 2 for reading a file.")
-print("Press 3 for updating a file.")
-print("Press 4 for deleting a file.")
-
-a=int(input("\nEnter your choice according to opration you want to do : "))
-if a==1:
-    createfile()
-if a==2:
-    readfile()
-if a==3:
-    updatefile()
-if a==4:
-    deletefile()
+    a=int(input("\nEnter your choice according to opration you want to do : "))
+    if a==1:
+        createfile()
+    elif a==2:
+        readfile()
+    elif a==3:
+        updatefile()
+    elif a==4:
+        deletefile()
+    elif a==5:
+        print("Thank you !")
+        break
+    else: 
+        print("Invalid choice.")
